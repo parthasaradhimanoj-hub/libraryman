@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LibraryMan — A modern library management system for colleges and institutions. Manage books, track issues, and monitor availability in real time." />
+  <title>LibraryMan — Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║        LOGIN PAGE           ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <div id="login-page" class="page">
+    <div class="login-bg">
+      <div class="login-orb orb1"></div>
+      <div class="login-orb orb2"></div>
+      <div class="login-orb orb3"></div>
+    </div>
+    <div class="login-card glass">
+      <div class="login-logo">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+          <path d="M10 12h6v18h-6zM18 12h12v4H18zM18 19h9v4h-9zM18 26h12v4H18z" fill="white" opacity="0.9"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>LibraryMan</span>
+      </div>
+      <h1>Welcome back</h1>
+      <p class="login-sub">Sign in to your admin dashboard</p>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" placeholder="admin" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <p id="login-error" class="error-msg hidden"></p>
+        <button id="login-btn" type="submit" class="btn btn-primary btn-full">
+          <span id="login-btn-text">Sign In</span>
+          <div id="login-spinner" class="spinner hidden"></div>
+        </button>
+      </form>
+      <p class="login-hint">Default: <code>admin</code> / <code>admin123</code></p>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║      MAIN APP (Sidebar)     ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <div id="app-page" class="page hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-logo">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="12" fill="url(#sLogo)"/>
+          <path d="M10 12h6v18h-6zM18 12h12v4H18zM18 19h9v4h-9zM18 26h12v4H18z" fill="white" opacity="0.9"/>
+          <defs>
+            <linearGradient id="sLogo" x1="0" y1="0" x2="40" y2="40">
+              <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>LibraryMan</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item" data-page="books" id="nav-books">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          Books
+        </a>
+        <a href="#" class="nav-item" data-page="issues" id="nav-issues">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Issues
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-badge">
+          <div class="admin-avatar">A</div>
+          <div>
+            <div class="admin-name" id="admin-name-display">Admin</div>
+            <div class="admin-role">Administrator</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-logout" title="Logout">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main id="main-content">
+
+      <!-- ── DASHBOARD ─────────────────────────── -->
+      <section id="page-dashboard" class="content-page">
+        <div class="page-header">
+          <div>
+            <h2>Dashboard</h2>
+            <p class="page-subtitle">Library overview at a glance</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card" id="stat-total-books">
+            <div class="stat-icon icon-purple">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="sv-total-books">—</div>
+              <div class="stat-label">Total Titles</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-total-copies">
+            <div class="stat-icon icon-blue">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="sv-total-copies">—</div>
+              <div class="stat-label">Total Copies</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-available">
+            <div class="stat-icon icon-green">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="sv-available">—</div>
+              <div class="stat-label">Available Copies</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-issued">
+            <div class="stat-icon icon-amber">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="sv-issued">—</div>
+              <div class="stat-label">Currently Issued</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-overdue">
+            <div class="stat-icon icon-red">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="sv-overdue">—</div>
+              <div class="stat-label">Overdue</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-total-issues">
+            <div class="stat-icon icon-teal">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="sv-total-issues">—</div>
+              <div class="stat-label">All-time Issues</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent issues table -->
+        <div class="section-card">
+          <div class="section-card-header">
+            <h3>Recent Issues</h3>
+          </div>
+          <div id="recent-issues-container">
+            <div class="loading-state"><div class="spinner"></div><span>Loading…</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── BOOKS ──────────────────────────────── -->
+      <section id="page-books" class="content-page hidden">
+        <div class="page-header">
+          <div>
+            <h2>Books</h2>
+            <p class="page-subtitle">Manage your library catalogue</p>
+          </div>
+          <button class="btn btn-primary" id="add-book-btn">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Book
+          </button>
+        </div>
+
+        <!-- Search bar -->
+        <div class="search-bar-wrapper">
+          <svg class="search-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="book-search" class="search-input" placeholder="Search by title, author, or genre…" />
+        </div>
+
+        <div class="section-card">
+          <div id="books-table-container">
+            <div class="loading-state"><div class="spinner"></div><span>Loading books…</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ISSUES ─────────────────────────────── -->
+      <section id="page-issues" class="content-page hidden">
+        <div class="page-header">
+          <div>
+            <h2>Issues</h2>
+            <p class="page-subtitle">Track book loans and returns</p>
+          </div>
+          <button class="btn btn-primary" id="issue-book-btn">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Issue Book
+          </button>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="tab-bar">
+          <button class="tab-btn active" data-filter="active" id="tab-active">Active</button>
+          <button class="tab-btn" data-filter="all" id="tab-all">All History</button>
+        </div>
+
+        <div class="section-card">
+          <div id="issues-table-container">
+            <div class="loading-state"><div class="spinner"></div><span>Loading issues…</span></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║          MODALS             ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-box" class="modal-box glass">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
